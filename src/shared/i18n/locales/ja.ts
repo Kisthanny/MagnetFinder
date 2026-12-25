@@ -40,8 +40,6 @@ const messages: Messages = {
     unknown: '不明',
     copy: 'マグネットをコピー',
     copyTooltip: 'マグネットリンクをコピー',
-    unavailable: '利用不可',
-    unavailableTooltip: '有効な info_hash がないためコピーできません',
     summary: '{count} 件の結果（シード数順）'
   },
   state: {
@@ -74,7 +72,9 @@ const messages: Messages = {
     settings: '設定…'
   },
   sources: {
-    x1337NotImplemented: '1337X ソースは未実装です。拡張用のプレースホルダーです'
+    scrapeTimeout: 'ページの取得がタイムアウトしました。ネットワークまたはプロキシを確認して再試行してください',
+    scrapeChallengeBanner:
+      'サイトのセキュリティ確認を実行中です。完了するとこのウィンドウは自動的に閉じます。'
   }
 }
 

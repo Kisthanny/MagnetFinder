@@ -13,6 +13,7 @@ import { readSettings, writeSettings } from './settings'
 import { applyApplicationMenu } from './menu'
 import { getCurrentLanguage, setCurrentLanguage } from './language'
 import { getThemeState, initTheme, setTheme } from './theme'
+import { isScrapeWindow } from './scraping/scrapeSession'
 import { isValidTheme } from '@shared/theme'
 
 let mainWindow: BrowserWindow | null = null
@@ -101,6 +102,17 @@ function createWindow(): void {
   } else {
     void mainWindow.loadFile(join(__dirname, '../renderer/index.html'))
   }
+
+  // 主窗口关闭后若只剩隐藏抓取窗口，视同所有用户窗口已关闭
+  mainWindow.on('closed', () => {
+    mainWindow = null
+    if (BrowserWindow.getAllWindows().every(isScrapeWindow)) {
+      pollingManager.stop()
+      if (process.platform !== 'darwin') {
+        app.quit()
+      }
+    }
+  })
 }
 
 app.whenReady().then(() => {
@@ -114,7 +126,7 @@ app.whenReady().then(() => {
   applyLanguageToShell()
 
   app.on('activate', () => {
-    if (BrowserWindow.getAllWindows().length === 0) {
+    if (!mainWindow) {
       createWindow()
       applyLanguageToShell()
     }

@@ -40,8 +40,6 @@ const messages: Messages = {
     unknown: 'Desconocida',
     copy: 'Copiar magnet',
     copyTooltip: 'Copiar enlace magnet',
-    unavailable: 'No disponible',
-    unavailableTooltip: 'Este elemento no tiene un info_hash válido y no se puede copiar',
     summary: '{count} resultados (ordenados por semillas)'
   },
   state: {
@@ -74,7 +72,10 @@ const messages: Messages = {
     settings: 'Ajustes…'
   },
   sources: {
-    x1337NotImplemented: 'La fuente 1337X aún no está implementada; solo es un marcador de posición ampliable'
+    scrapeTimeout:
+      'Se agotó el tiempo al cargar la página. Comprueba tu red o tu proxy e inténtalo de nuevo',
+    scrapeChallengeBanner:
+      'Completando una verificación de seguridad del sitio. Esta ventana se cerrará automáticamente al terminar.'
   }
 }
 

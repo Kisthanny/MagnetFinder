@@ -37,8 +37,6 @@ const messages = {
     unknown: '未知',
     copy: '复制磁力',
     copyTooltip: '复制磁力链接',
-    unavailable: '不可用',
-    unavailableTooltip: '该资源缺少有效 info_hash，无法复制',
     summary: '共 {count} 条结果（按做种数排序）'
   },
   state: {
@@ -71,7 +69,8 @@ const messages = {
     settings: '设置…'
   },
   sources: {
-    x1337NotImplemented: '1337X 源尚未实现，仅作为可扩展接口占位'
+    scrapeTimeout: '抓取页面超时，请检查网络或代理后重试',
+    scrapeChallengeBanner: '正在完成站点安全验证，完成后此窗口将自动关闭'
   }
 }
 

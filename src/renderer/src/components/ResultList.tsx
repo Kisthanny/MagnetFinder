@@ -1,6 +1,5 @@
 import type { JSX } from 'react'
 import type { NormalizedResult } from '@shared/types'
-import { isValidInfoHash } from '@shared/filter'
 import { useT } from '../i18n/I18nProvider'
 import { formatBytes } from '../format'
 
@@ -35,7 +34,7 @@ export function ResultList({
         <tbody>
           {results.map((r) => {
             const key = keyOf(r)
-            const canCopy = isValidInfoHash(r.infoHash)
+            // infoHash 可能要点击复制时才按需获取（如 1337X 详情页），失败由 copy 流程报错提示
             const isNew = newKeys.has(key)
             return (
               <tr key={key} className={isNew ? 'row-new' : ''}>
@@ -59,11 +58,11 @@ export function ResultList({
                   <button
                     type="button"
                     className="btn-copy"
-                    disabled={!canCopy || copyingId === r.id}
-                    title={canCopy ? t('result.copyTooltip') : t('result.unavailableTooltip')}
+                    disabled={copyingId === r.id}
+                    title={t('result.copyTooltip')}
                     onClick={() => onCopy(r)}
                   >
-                    {copyingId === r.id ? '…' : canCopy ? t('result.copy') : t('result.unavailable')}
+                    {copyingId === r.id ? '…' : t('result.copy')}
                   </button>
                 </td>
               </tr>
