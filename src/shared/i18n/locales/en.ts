@@ -40,8 +40,6 @@ const messages: Messages = {
     unknown: 'Unknown',
     copy: 'Copy magnet',
     copyTooltip: 'Copy magnet link',
-    unavailable: 'Unavailable',
-    unavailableTooltip: 'This item lacks a valid info_hash and cannot be copied',
     summary: '{count} results (sorted by seeders)'
   },
   state: {
@@ -74,7 +72,9 @@ const messages: Messages = {
     settings: 'Settings…'
   },
   sources: {
-    x1337NotImplemented: '1337X source is not implemented yet; it only serves as an extensible placeholder'
+    scrapeTimeout: 'Timed out loading the page. Check your network or proxy and try again',
+    scrapeChallengeBanner:
+      'Completing a site security check. This window will close automatically when it finishes.'
   }
 }
 

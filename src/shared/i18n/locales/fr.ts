@@ -40,8 +40,6 @@ const messages: Messages = {
     unknown: 'Inconnu',
     copy: 'Copier le magnet',
     copyTooltip: 'Copier le lien magnet',
-    unavailable: 'Indisponible',
-    unavailableTooltip: 'Cet élément n’a pas d’info_hash valide et ne peut pas être copié',
     summary: '{count} résultats (triés par seeders)'
   },
   state: {
@@ -74,8 +72,10 @@ const messages: Messages = {
     settings: 'Paramètres…'
   },
   sources: {
-    x1337NotImplemented:
-      'La source 1337X n’est pas encore implémentée ; il s’agit d’un espace réservé extensible'
+    scrapeTimeout:
+      'Délai dépassé lors du chargement de la page. Vérifiez votre réseau ou votre proxy, puis réessayez',
+    scrapeChallengeBanner:
+      'Vérification de sécurité du site en cours. Cette fenêtre se fermera automatiquement une fois terminée.'
   }
 }
 
