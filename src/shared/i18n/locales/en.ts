@@ -69,7 +69,30 @@ const messages: Messages = {
     system: 'Follow system'
   },
   menu: {
-    settings: 'Settings…'
+    settings: 'Settings…',
+    checkUpdate: 'Check for Updates…'
+  },
+  update: {
+    available: 'New version {version} available',
+    availableUnknown: 'A new version is available',
+    downloading: 'Downloading update…',
+    downloaded: '{version} downloaded — restart to install',
+    install: 'Restart & Install',
+    download: 'Download Update',
+    openPage: 'Go to Download Page',
+    close: 'Dismiss',
+    upToDate: 'You are on the latest version',
+    checkFailed: 'Update check failed',
+    downloadFailed: 'Download failed — you can retry',
+    devDisabled: 'Updates are unavailable in dev mode',
+    sourceLabel: 'Update Source',
+    sourceGithub: 'GitHub (direct, default)',
+    sourceCustom: 'Custom mirror…',
+    customPrefixLabel: 'Mirror prefix (https://…)',
+    customPrefixPlaceholder: 'https://your-mirror.example.com/',
+    trustNote:
+      'Mirrors are operated by third parties and may change; use one only if you trust the service. Default is a direct GitHub connection.',
+    invalidPrefix: 'Mirror prefix must be a valid http(s) URL'
   },
   sources: {
     scrapeTimeout: 'Timed out loading the page. Check your network or proxy and try again',

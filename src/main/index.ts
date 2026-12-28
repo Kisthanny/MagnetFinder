@@ -9,6 +9,7 @@ import {
 } from '@shared/i18n'
 import { registerIpc } from './ipc'
 import { pollingManager } from './polling'
+import { initUpdaterService } from './updater-service'
 import { readSettings, writeSettings } from './settings'
 import { applyApplicationMenu } from './menu'
 import { getCurrentLanguage, setCurrentLanguage } from './language'
@@ -26,7 +27,11 @@ function initLanguage(): void {
 /** 应用当前语言到原生菜单与窗口标题 */
 function applyLanguageToShell(): void {
   const messages = getMessages(getCurrentLanguage())
-  applyApplicationMenu(messages, () => mainWindow?.webContents.send('settings:open'))
+  applyApplicationMenu(
+    messages,
+    () => mainWindow?.webContents.send('settings:open'),
+    () => mainWindow?.webContents.send('update:menu-check')
+  )
   mainWindow?.setTitle(messages.app.title)
 }
 
@@ -121,6 +126,7 @@ app.whenReady().then(() => {
   registerIpc(() => mainWindow)
   registerI18nIpc()
   registerThemeIpc()
+  initUpdaterService(() => mainWindow)
   nativeTheme.on('updated', () => broadcastThemeChange())
   createWindow()
   applyLanguageToShell()

@@ -69,7 +69,30 @@ const messages: Messages = {
     system: 'Suivre le système'
   },
   menu: {
-    settings: 'Paramètres…'
+    settings: 'Paramètres…',
+    checkUpdate: 'Rechercher des mises à jour…'
+  },
+  update: {
+    available: 'Nouvelle version {version} disponible',
+    availableUnknown: 'Une nouvelle version est disponible',
+    downloading: 'Téléchargement de la mise à jour…',
+    downloaded: '{version} téléchargée — redémarrez pour installer',
+    install: 'Redémarrer et installer',
+    download: 'Télécharger la mise à jour',
+    openPage: 'Aller à la page de téléchargement',
+    close: 'Fermer',
+    upToDate: 'Vous êtes à jour',
+    checkFailed: 'Échec de la vérification des mises à jour',
+    downloadFailed: 'Échec du téléchargement — vous pouvez réessayer',
+    devDisabled: 'Mises à jour indisponibles en mode développement',
+    sourceLabel: 'Source de mise à jour',
+    sourceGithub: 'GitHub (direct, par défaut)',
+    sourceCustom: 'Miroir personnalisé…',
+    customPrefixLabel: 'Préfixe du miroir (https://…)',
+    customPrefixPlaceholder: 'https://your-mirror.example.com/',
+    trustNote:
+      "Les miroirs sont gérés par des tiers et peuvent changer ; ne les utilisez que si vous leur faites confiance. Par défaut, connexion directe à GitHub.",
+    invalidPrefix: 'Le préfixe du miroir doit être une URL http(s) valide'
   },
   sources: {
     scrapeTimeout:

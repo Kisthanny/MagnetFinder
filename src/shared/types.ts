@@ -64,3 +64,36 @@ export interface PollingUpdate {
   newResults: NormalizedResult[]
   totalMatched: number
 }
+
+/** 更新流程状态（单向：主进程 → 渲染层只读订阅） */
+export type UpdateStatus =
+  | 'idle'
+  | 'checking'
+  | 'available'
+  | 'downloading'
+  | 'downloaded'
+  | 'manual'
+  | 'up-to-date'
+  | 'error'
+  | 'disabled'
+
+export interface UpdateState {
+  status: UpdateStatus
+  version?: string
+  /** 下载进度百分比 0-100 */
+  progressPercent?: number
+  errorMessage?: string
+}
+
+/** update:check 的返回（渲染层据此决定 Toast：仅手动检查时提示 up-to-date / error） */
+export interface UpdateCheckResult {
+  status: 'available' | 'manual' | 'up-to-date' | 'error' | 'disabled'
+  version?: string
+  error?: string
+}
+
+/** 更新源设置的读写载荷 */
+export interface UpdateSourceState {
+  source: string
+  customPrefix?: string
+}

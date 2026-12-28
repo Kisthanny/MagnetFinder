@@ -69,7 +69,30 @@ const messages: Messages = {
     system: 'Seguir el sistema'
   },
   menu: {
-    settings: 'Ajustes…'
+    settings: 'Ajustes…',
+    checkUpdate: 'Buscar actualizaciones…'
+  },
+  update: {
+    available: 'Nueva versión {version} disponible',
+    availableUnknown: 'Hay una nueva versión disponible',
+    downloading: 'Descargando actualización…',
+    downloaded: '{version} descargada — reinicia para instalar',
+    install: 'Reiniciar e instalar',
+    download: 'Descargar actualización',
+    openPage: 'Ir a la página de descargas',
+    close: 'Cerrar',
+    upToDate: 'Ya tienes la última versión',
+    checkFailed: 'Error al buscar actualizaciones',
+    downloadFailed: 'Error de descarga — puedes reintentar',
+    devDisabled: 'Actualizaciones no disponibles en modo desarrollo',
+    sourceLabel: 'Fuente de actualización',
+    sourceGithub: 'GitHub (directo, predeterminado)',
+    sourceCustom: 'Espejo personalizado…',
+    customPrefixLabel: 'Prefijo del espejo (https://…)',
+    customPrefixPlaceholder: 'https://your-mirror.example.com/',
+    trustNote:
+      'Los espejos son operados por terceros y pueden cambiar; úsalos solo si confías en el servicio. Por defecto, conexión directa a GitHub.',
+    invalidPrefix: 'El prefijo del espejo debe ser una URL http(s) válida'
   },
   sources: {
     scrapeTimeout:

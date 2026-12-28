@@ -66,7 +66,29 @@ const messages = {
     system: '跟随系统'
   },
   menu: {
-    settings: '设置…'
+    settings: '设置…',
+    checkUpdate: '检查更新…'
+  },
+  update: {
+    available: '发现新版本 {version}',
+    availableUnknown: '发现新版本',
+    downloading: '正在下载更新…',
+    downloaded: '{version} 已下载完成，重启后安装',
+    install: '重启并安装',
+    download: '下载更新',
+    openPage: '前往下载页',
+    close: '关闭提示',
+    upToDate: '已是最新版本',
+    checkFailed: '检查更新失败',
+    downloadFailed: '下载失败，可重试',
+    devDisabled: '开发模式下不可检查更新',
+    sourceLabel: '更新源',
+    sourceGithub: 'GitHub 直连（默认）',
+    sourceCustom: '自定义镜像…',
+    customPrefixLabel: '镜像前缀（https://…）',
+    customPrefixPlaceholder: 'https://your-mirror.example.com/',
+    trustNote: '镜像由第三方提供且可能变动，仅在你信任时使用；默认直连 GitHub。',
+    invalidPrefix: '镜像前缀必须是合法的 http(s) 地址'
   },
   sources: {
     scrapeTimeout: '抓取页面超时，请检查网络或代理后重试',

@@ -10,6 +10,7 @@
 - 通过 Electron 主进程代理第三方源请求，规避浏览器 CORS 限制
 - **多语言**：系统菜单「设置」可切换语言，内置简体中文 / English / 日本語 / Français / Español，默认跟随系统语言
 - **主题切换**：设置面板可选亮色 / 暗色 / 跟随系统，即时生效并持久化
+- **应用内更新**：启动静默检查 + 菜单「检查更新」；更新源可切换（GitHub 直连 / 预设镜像 / 自定义前缀）
 
 > 本工具仅生成与复制磁力链接，不内置下载功能。资源合法性与使用合规由使用者自行承担。
 
@@ -42,6 +43,31 @@ npm run build:linux   # Linux (.AppImage)
 
 打包完成后，在 `release/` 目录得到对应平台的安装包 / 可执行文件，双击即可启动，无需每次从源码运行。
 
+## macOS 首次打开提示「已损坏」
+
+当前发布产物**未做代码签名与公证**。通过浏览器下载安装后，macOS Gatekeeper 会拦截并提示「“MagnetFinder”已损坏，无法打开，您应该将它移到废纸篓」。文件本身没有损坏，安装到 `/Applications` 后执行以下命令移除隔离属性即可：
+
+```bash
+xattr -cr /Applications/MagnetFinder.app
+```
+
+说明：
+
+- 右键打开、系统设置「仍要打开」对未签名应用均无效，必须执行上述命令。
+- 也可改用 `curl -L -O <下载地址>` 下载安装包（curl 下载不附加隔离属性），安装后可直接打开，无需执行命令。
+- 待后续配置 Apple 开发者签名与公证后会移除本节说明。
+
+## 应用内更新
+
+基于 `electron-updater` 对接 GitHub Release，覆盖 Windows（NSIS）/ Linux（AppImage）/ macOS：
+
+- **触发**：应用启动后约 10 秒静默检查一次（发现新版本才提示）；也可经应用菜单「检查更新」手动触发（结果以 Toast 反馈）。
+- **流程**：发现新版本 → 横幅提示 → 用户确认后下载（横幅内显示进度）→ 下载完成提示重启安装。
+- **更新源**（设置面板）：默认 **GitHub 直连**；可切换预设公共镜像（gh-proxy.com、ghproxy.net）或自定义镜像前缀。镜像模式基于 GitHub 免 tag 下载路径（`releases/latest/download/...`），版本元数据与安装包均经所选源获取，不访问 `api.github.com`。
+  - 信任边界：镜像由第三方提供且可能变动，electron-updater 的哈希校验无法防御镜像同时篡改包与清单；默认直连、镜像需用户显式选择，完整性地基是后续的代码签名。
+- **macOS 未签名期间的降级**：macOS 自动安装要求宿主与更新包签名一致，未签名构建会自动降级为「版本检查 + 前往发布页下载」，不会执行注定失败的安装流程；配置开发者证书后同一代码路径自动恢复完整更新。
+  - 已知限制：现有未签名 macOS 装机无法自动更新到未来的签名版（Apple 机制），需最后手动安装一次签名版后进入自动更新轨道。
+
 ## 项目结构
 
 ```
@@ -52,6 +78,8 @@ src/
     ipc.ts              # IPC 通道（搜索 / 磁力 / 复制 / 轮询）
     search.ts           # 多源并行搜索 + 磁力生成服务
     polling.ts          # 主进程定时轮询管理器
+    updater.ts          # 应用内更新状态机（可注入依赖，纯核心）
+    updater-service.ts  # 更新服务装配：electron-updater + 设置 + IPC + 静默检查
     sources/            # 搜索源适配器
       types.ts          # SourceAdapter 接口
       registry.ts       # 源注册表
@@ -66,6 +94,7 @@ src/
   shared/               # 主进程与渲染层共享代码
     types.ts            # 归一化数据结构与 IPC 类型
     filter.ts           # 清晰度 / 季 / 集筛选、排序、info_hash 校验
+    update-source.ts    # 更新源模型：预设镜像表 / 前缀归一化 / feed URL 组装
     i18n/               # 多语言资源与工具
       index.ts          # 受支持语言、默认语言、系统语言解析、消息目录
       messages.ts       # 以 zh-CN 为基准的 Messages 类型
