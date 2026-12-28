@@ -7,7 +7,10 @@ import type {
   PollingUpdate,
   SearchRequest,
   SearchResponse,
-  SourceInfo
+  SourceInfo,
+  UpdateCheckResult,
+  UpdateSourceState,
+  UpdateState
 } from '@shared/types'
 import type { Language, LanguageOption } from '@shared/i18n'
 import type { Theme } from '@shared/theme'
@@ -52,7 +55,26 @@ const api = {
     ): void => callback(state)
     ipcRenderer.on('theme:changed', listener)
     return () => ipcRenderer.removeListener('theme:changed', listener)
-  }
+  },
+  checkForUpdates: (): Promise<UpdateCheckResult> => ipcRenderer.invoke('update:check'),
+  downloadUpdate: (): Promise<{ ok: boolean; error?: string }> =>
+    ipcRenderer.invoke('update:download'),
+  installUpdate: (): Promise<{ ok: boolean }> => ipcRenderer.invoke('update:install'),
+  getUpdateState: (): Promise<UpdateState> => ipcRenderer.invoke('update:get-state'),
+  openReleasePage: (): Promise<{ ok: boolean }> => ipcRenderer.invoke('update:open-release'),
+  onUpdateState: (callback: (state: UpdateState) => void): (() => void) => {
+    const listener = (_e: unknown, state: UpdateState): void => callback(state)
+    ipcRenderer.on('update:state', listener)
+    return () => ipcRenderer.removeListener('update:state', listener)
+  },
+  onMenuCheckUpdate: (callback: () => void): (() => void) => {
+    const listener = (): void => callback()
+    ipcRenderer.on('update:menu-check', listener)
+    return () => ipcRenderer.removeListener('update:menu-check', listener)
+  },
+  getUpdateSource: (): Promise<UpdateSourceState> => ipcRenderer.invoke('update:get-source'),
+  setUpdateSource: (payload: UpdateSourceState): Promise<{ ok: boolean }> =>
+    ipcRenderer.invoke('update:set-source', payload)
 }
 
 export type MagnetFinderApi = typeof api

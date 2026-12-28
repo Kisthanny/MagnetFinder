@@ -1,5 +1,5 @@
 import { type JSX, useCallback, useEffect, useMemo, useState } from 'react'
-import type { NormalizedResult, PollingUpdate, SourceInfo } from '@shared/types'
+import type { NormalizedResult, PollingUpdate, SourceInfo, UpdateState } from '@shared/types'
 import {
   filterByEpisodes,
   filterByResolution,
@@ -46,6 +46,9 @@ export default function App(): JSX.Element {
   const [newKeys, setNewKeys] = useState<Set<string>>(new Set())
   const [lastPollAt, setLastPollAt] = useState<string | null>(null)
 
+  const [updateState, setUpdateState] = useState<UpdateState | null>(null)
+  const [updateDismissed, setUpdateDismissed] = useState(false)
+
   useEffect(() => {
     void window.api.getSources().then((list) => {
       setSources(list)
@@ -56,6 +59,17 @@ export default function App(): JSX.Element {
 
   useEffect(() => {
     return window.api.onOpenSettings(() => setSettingsOpen(true))
+  }, [])
+
+  // 更新状态：挂载时取当前值，之后订阅主进程广播
+  useEffect(() => {
+    void window.api.getUpdateState().then(setUpdateState)
+    return window.api.onUpdateState((state) => {
+      setUpdateState(state)
+      if (state.status === 'available' || state.status === 'manual') {
+        setUpdateDismissed(false)
+      }
+    })
   }, [])
 
   useEffect(() => {
@@ -175,6 +189,39 @@ export default function App(): JSX.Element {
     }
   }, [polling, intervalSec, query, selectedSourceIds, seasonNum, episodeList, resolution, t])
 
+  /** 菜单「检查更新」：手动来源，up-to-date / error 才 Toast（spec「手动检查失败报错」） */
+  const handleManualCheck = useCallback(async () => {
+    const res = await window.api.checkForUpdates()
+    setUpdateDismissed(false)
+    if (res.status === 'up-to-date') {
+      setToast({ kind: 'info', text: t('update.upToDate') })
+    } else if (res.status === 'error') {
+      setToast({ kind: 'error', text: t('update.checkFailed') })
+    } else if (res.status === 'disabled') {
+      setToast({ kind: 'info', text: t('update.devDisabled') })
+    }
+  }, [t])
+
+  const handleDownloadUpdate = useCallback(async () => {
+    const res = await window.api.downloadUpdate()
+    if (!res.ok) {
+      setToast({ kind: 'error', text: t('update.downloadFailed') })
+    }
+  }, [t])
+
+  const handleInstallUpdate = useCallback(async () => {
+    await window.api.installUpdate()
+  }, [])
+
+  const handleOpenReleasePage = useCallback(async () => {
+    await window.api.openReleasePage()
+  }, [])
+
+  // 菜单触发手动检查（主进程菜单事件转发到渲染层，Toast 归属渲染层）
+  useEffect(() => {
+    return window.api.onMenuCheckUpdate(() => void handleManualCheck())
+  }, [handleManualCheck])
+
   useEffect(() => {
     const unsubscribe = window.api.onPollingUpdate((update: PollingUpdate) => {
       setLastPollAt(update.timestamp)
@@ -201,8 +248,75 @@ export default function App(): JSX.Element {
     return unsubscribe
   }, [t])
 
+  const bannerVisible =
+    updateState != null &&
+    !updateDismissed &&
+    ['available', 'downloading', 'downloaded', 'manual'].includes(updateState.status)
+
+  const bannerText = (state: UpdateState): string => {
+    switch (state.status) {
+      case 'available':
+      case 'manual':
+        return state.version
+          ? t('update.available', { version: state.version })
+          : t('update.availableUnknown')
+      case 'downloading':
+        return t('update.downloading')
+      case 'downloaded':
+        return t('update.downloaded', { version: state.version ?? '' })
+      default:
+        return ''
+    }
+  }
+
   return (
     <div className="app">
+      {bannerVisible && updateState && (
+        <div className="update-banner" role="status">
+          <span className="update-banner-text">{bannerText(updateState)}</span>
+          {updateState.status === 'downloading' && (
+            <span className="update-banner-progress">
+              <span
+                className="update-banner-progress-fill"
+                style={{ width: `${updateState.progressPercent ?? 0}%` }}
+              />
+              <span className="update-banner-progress-label">
+                {updateState.progressPercent ?? 0}%
+              </span>
+            </span>
+          )}
+          <span className="update-banner-actions">
+            {updateState.status === 'available' && (
+              <button type="button" className="btn-primary" onClick={() => void handleDownloadUpdate()}>
+                {t('update.download')}
+              </button>
+            )}
+            {updateState.status === 'downloaded' && (
+              <button type="button" className="btn-primary" onClick={() => void handleInstallUpdate()}>
+                {t('update.install')}
+              </button>
+            )}
+            {(updateState.status === 'manual' || updateState.status === 'available') && (
+              <button
+                type="button"
+                className="btn-ghost"
+                onClick={() => void handleOpenReleasePage()}
+              >
+                {t('update.openPage')}
+              </button>
+            )}
+          </span>
+          <button
+            type="button"
+            className="update-banner-close"
+            onClick={() => setUpdateDismissed(true)}
+            aria-label={t('update.close')}
+          >
+            ×
+          </button>
+        </div>
+      )}
+
       <header className="app-header">
         <h1>{t('app.title')}</h1>
         <p className="subtitle">{t('app.subtitle')}</p>

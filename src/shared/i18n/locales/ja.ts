@@ -69,7 +69,30 @@ const messages: Messages = {
     system: 'システムに従う'
   },
   menu: {
-    settings: '設定…'
+    settings: '設定…',
+    checkUpdate: '更新を確認…'
+  },
+  update: {
+    available: '新バージョン {version} があります',
+    availableUnknown: '新バージョンが利用可能です',
+    downloading: '更新をダウンロード中…',
+    downloaded: '{version} のダウンロード完了 — 再起動してインストール',
+    install: '再起動してインストール',
+    download: '更新をダウンロード',
+    openPage: 'ダウンロードページへ',
+    close: '閉じる',
+    upToDate: '最新バージョンです',
+    checkFailed: '更新の確認に失敗しました',
+    downloadFailed: 'ダウンロードに失敗しました。再試行できます',
+    devDisabled: '開発モードでは更新を確認できません',
+    sourceLabel: '更新ソース',
+    sourceGithub: 'GitHub 直接接続（デフォルト）',
+    sourceCustom: 'カスタムミラー…',
+    customPrefixLabel: 'ミラー接頭辞（https://…）',
+    customPrefixPlaceholder: 'https://your-mirror.example.com/',
+    trustNote:
+      'ミラーは第三者が運営し変更される場合があります。信頼できる場合のみご利用ください。デフォルトは GitHub への直接接続です。',
+    invalidPrefix: 'ミラー接頭辞は有効な http(s) URL である必要があります'
   },
   sources: {
     scrapeTimeout: 'ページの取得がタイムアウトしました。ネットワークまたはプロキシを確認して再試行してください',

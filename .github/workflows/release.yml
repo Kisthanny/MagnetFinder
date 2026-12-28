@@ -17,13 +17,20 @@ jobs:
         include:
           - os: macos-latest
             target: --mac
-            artifact: release/*.dmg
+            artifact: |
+              release/*.dmg
+              release/*.zip
+              release/latest-mac.yml
           - os: windows-latest
             target: --win
-            artifact: release/*.exe
+            artifact: |
+              release/*.exe
+              release/latest.yml
           - os: ubuntu-latest
             target: --linux
-            artifact: release/*.AppImage
+            artifact: |
+              release/*.AppImage
+              release/latest-linux.yml
     runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout
